@@ -1,0 +1,8 @@
+number=0000000107
+version=0.16.1
+build=610
+date=2027-01-01
+note.en=MatrixFS keeps what was there when something goes wrong: a file is replaced as a whole or not at all, and going back turns all volumes together, with the accounts and passwords of today. Quotas and the journal of changes are exact. New in 0.16: the app Passwords (Super+P), all programs in Settings, one style of icons, interfaces for developers.
+note.ru=MatrixFS сохраняет прежние данные при любом сбое: файл заменяется целиком или не меняется, откат возвращает все тома вместе, а учётные записи и пароли остаются сегодняшними. Квоты и журнал изменений стали точными. Новое в 0.16: приложение «Пароли» (Super+P), все программы в настройках, единый стиль значков, интерфейсы для разработчиков.
+package=MatrixOS-0.16.1.mup
+size=25107442

@@ -1,0 +1,20 @@
+# The branch "release" holds one version. Pushing it makes a release of the two files.
+name: release
+on:
+  push:
+    branches: [release]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version=//p' update.txt)
+          package=$(sed -n 's/^package=//p' update.txt)
+          test "$(stat -c %s "$package")" = "$(sed -n 's/^size=//p' update.txt)"
+          { sed -n 's/^note.ru=//p' update.txt; echo; sed -n 's/^note.en=//p' update.txt; } > /tmp/notes.md
+          gh release create "v$version" "$package" update.txt --target main --title "MatrixOS $version" --notes-file /tmp/notes.md --latest
